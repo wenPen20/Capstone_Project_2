@@ -1,0 +1,92 @@
+{
+  "status": "complete",
+  "algo": "double_dqn (one shared model for all cells)",
+  "variant": "S5pos",
+  "run_type": "full",
+  "env_version": "c1-v4",
+  "n_cells": 5,
+  "n_ue": 50,
+  "version": "alone_shared",
+  "obs_dim": 12,
+  "reward_weights": {
+    "wD": 1.0,
+    "wS": 1.0,
+    "wLb": 1.0,
+    "sinrThresholdDb": 0.0,
+    "nominalEff": 4.005,
+    "wP": 1.0,
+    "mlb": 1,
+    "mlbMargin": 0.5,
+    "mlbDwell": 3,
+    "mlbFreeFloor": 0.05,
+    "hotspotsMax": 2,
+    "hotFactor": 1.5,
+    "jainOn": "util",
+    "action": "swlb",
+    "offsetDb": 6.0,
+    "assocSinrDb": -6.0
+  },
+  "reward_transform": {
+    "mult": 2.0,
+    "offset": 1.2,
+    "form": "r+ = mult x (offset + r) for the cell, area, shared and team rewards (Python side)"
+  },
+  "power_table": "Active 0.6 + 0.4 x min(1, arrivals); SM1 0.5; SM2 0.15; SM3 0.01",
+  "episode_steps": 200,
+  "episode_sim_seed_formula": "seed x 10000 + episode (episode = 1, 2, ...)",
+  "seed": 0,
+  "episodes": 1000,
+  "hyperparameters": {
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.01,
+    "epsilon_decay_episodes": 600,
+    "learning_rate": 0.0003,
+    "replay_buffer_size": 8000,
+    "target_update_freq": 100,
+    "hidden_layers": [
+      64,
+      64
+    ]
+  },
+  "eps_decay_fraction": 0.6,
+  "torch_threads": {
+    "intra_op": 2,
+    "inter_op": 1
+  },
+  "checkpoint_every": 100,
+  "python_numpy_torch_seed": 0,
+  "validation": {
+    "seeds": [
+      200,
+      201,
+      202
+    ],
+    "episodes_per_seed": 10,
+    "score": "mean team reward per episode over all validation episodes"
+  },
+  "test": {
+    "seeds": [
+      100,
+      101,
+      102
+    ],
+    "episodes_per_seed": 50
+  },
+  "start_time": "2026-11-12 13:34:08",
+  "end_time": "2026-11-12 14:11:03",
+  "wall_clock_seconds": 2215.6,
+  "training_seconds": 1942.0,
+  "seconds_per_training_episode": 1.942,
+  "episode_sim_seed_first": 1,
+  "episode_sim_seed_last": 1000,
+  "all_episodes_complete": true,
+  "plateau_window_episodes": 50,
+  "plateau_mean_team_reward": 68.78773235999998,
+  "plateau_std_team_reward": 80.5240526199015,
+  "plateau_mean_own_reward": 93.8394566352,
+  "plateau_std_own_reward": 91.92978592193504,
+  "selected_checkpoint": "episode_600",
+  "updates": "one gradient update per environment step",
+  "epsilon_decay_episodes": 600
+}

@@ -1,0 +1,7 @@
+# Python 3.12. ns3-gym's Python package is installed from ns-3 itself (see README.md, Setup).
+numpy==2.5.0
+torch==2.12.1          # the CPU build is enough: pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cpu
+matplotlib==3.11.0
+gym==0.26.2            # used by ns3-gym
+pyzmq==27.1.0          # used by ns3-gym
+protobuf==3.20.3       # used by ns3-gym

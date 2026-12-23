@@ -1,0 +1,102 @@
+{
+  "rule": "highest mean team reward on the validation episodes; ties -> the later checkpoint",
+  "validation_seeds": [
+    200,
+    201,
+    202
+  ],
+  "validation_episodes_per_seed": 10,
+  "selected_checkpoint": "episode_300",
+  "scores": [
+    {
+      "checkpoint": "episode_100",
+      "mean_team_reward": 66.99827753333331,
+      "per_validation_seed": {
+        "200": 99.45852919999996,
+        "201": 35.00929479999998,
+        "202": 66.52700859999999
+      }
+    },
+    {
+      "checkpoint": "episode_200",
+      "mean_team_reward": 53.730887199999984,
+      "per_validation_seed": {
+        "200": 70.15094379999998,
+        "201": 30.53088359999998,
+        "202": 60.51083419999998
+      }
+    },
+    {
+      "checkpoint": "episode_300",
+      "mean_team_reward": 94.04476846666664,
+      "per_validation_seed": {
+        "200": 104.02173019999998,
+        "201": 83.44807759999996,
+        "202": 94.66449759999998
+      }
+    },
+    {
+      "checkpoint": "episode_400",
+      "mean_team_reward": 59.045528466666646,
+      "per_validation_seed": {
+        "200": 70.59690059999998,
+        "201": 39.31342819999999,
+        "202": 67.22625659999999
+      }
+    },
+    {
+      "checkpoint": "episode_500",
+      "mean_team_reward": 69.53678219999999,
+      "per_validation_seed": {
+        "200": 85.96634599999997,
+        "201": 53.891662799999985,
+        "202": 68.75233779999998
+      }
+    },
+    {
+      "checkpoint": "episode_600",
+      "mean_team_reward": 33.252440066666644,
+      "per_validation_seed": {
+        "200": 52.44069579999998,
+        "201": 8.433748599999982,
+        "202": 38.88287579999998
+      }
+    },
+    {
+      "checkpoint": "episode_700",
+      "mean_team_reward": 55.08573606666665,
+      "per_validation_seed": {
+        "200": 75.18225819999998,
+        "201": 34.80227459999999,
+        "202": 55.27267539999999
+      }
+    },
+    {
+      "checkpoint": "episode_800",
+      "mean_team_reward": -4.292756000000018,
+      "per_validation_seed": {
+        "200": 6.002556799999982,
+        "201": -21.24490600000002,
+        "202": 2.3640811999999856
+      }
+    },
+    {
+      "checkpoint": "episode_900",
+      "mean_team_reward": 12.52432166666665,
+      "per_validation_seed": {
+        "200": 16.38850999999998,
+        "201": -2.528692800000016,
+        "202": 23.713147799999984
+      }
+    },
+    {
+      "checkpoint": "episode_1000",
+      "mean_team_reward": 28.733515466666645,
+      "per_validation_seed": {
+        "200": 41.63976739999998,
+        "201": 6.574603399999982,
+        "202": 37.986175599999974
+      }
+    }
+  ]
+}

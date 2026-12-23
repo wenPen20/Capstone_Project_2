@@ -1,0 +1,119 @@
+{
+ "name": "sweep_grid_v1",
+ "environment": {
+  "env_version": "c1-v4",
+  "cells": 5,
+  "ues": 50,
+  "nominalEff": 4.005,
+  "action": "swlb",
+  "offsetDb": 6.0,
+  "version": "coordinated"
+ },
+ "algorithms": [
+  "double_dqn",
+  "ppo_std"
+ ],
+ "training": {
+  "seed": 0,
+  "episodes": 1000,
+  "checkpoint_every": 100,
+  "validation_seeds": [
+   200,
+   201,
+   202
+  ],
+  "validation_episodes_per_seed": 10,
+  "test_seeds": []
+ },
+ "fixed_cost_terms": {
+  "buffer": 0.5,
+  "switch": 0.1,
+  "overflow": 1.0
+ },
+ "assocSinrDb": -6.0,
+ "assocSinrDb_note": "the association rule's SINR floor is -6 dB in every setting; only the reward weights and the reward's SINR threshold change",
+ "settings": {
+  "S0": {
+   "wP": 0.5,
+   "wD": 1.0,
+   "wS": 1.0,
+   "wLb": 0.5,
+   "sinrThresholdDb": -6.0
+  },
+  "S1": {
+   "wP": 0.5,
+   "wD": 0.5,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S2": {
+   "wP": 0.5,
+   "wD": 1.0,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S3": {
+   "wP": 0.5,
+   "wD": 2.0,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S4": {
+   "wP": 1.0,
+   "wD": 0.5,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S5": {
+   "wP": 1.0,
+   "wD": 1.0,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0,
+   "note": "equal weights (the final setting)"
+  },
+  "S6": {
+   "wP": 1.0,
+   "wD": 2.0,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S7": {
+   "wP": 2.0,
+   "wD": 0.5,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S8": {
+   "wP": 2.0,
+   "wD": 1.0,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  },
+  "S9": {
+   "wP": 2.0,
+   "wD": 2.0,
+   "wS": 1.0,
+   "wLb": 1.0,
+   "sinrThresholdDb": 0.0
+  }
+ },
+ "frontier_measurement": {
+  "validation_seeds": [
+   200,
+   201,
+   202
+  ],
+  "episodes_per_seed": 20,
+  "episode_indices": "1001-1020",
+  "sim_seeds": "seed x 10000 + 1001 ... + 1020 (2,001,001-2,001,020; 2,011,001-2,011,020; 2,021,001-2,021,020)",
+  "note": "a fresh validation range: the checkpoint choice uses episodes 1-10 of seeds 200-202"
+ }
+}

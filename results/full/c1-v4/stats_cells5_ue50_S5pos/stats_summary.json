@@ -1,0 +1,142 @@
+{
+  "label": "TEST (held-out seeds 100-102; statistics only)",
+  "env": "c1-v4",
+  "cells": 5,
+  "ues": 50,
+  "set": "S5pos",
+  "baselines": "baselines_S5pos",
+  "policies": [
+    "always_active",
+    "threshold_rule",
+    "random",
+    "double_dqn_S5pos_swlb/coordinated",
+    "double_dqn_S5pos_swlb/alone_shared",
+    "ppo_std_S5pos_swlb/coordinated",
+    "ppo_std_S5pos_swlb/alone_shared",
+    "tabular_T2_S5pos_swlb/coordinated",
+    "tabular_T2_S5pos_swlb/alone_shared",
+    "double_dqn_S5pos/coordinated",
+    "ppo_std_S5pos/coordinated"
+  ],
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261018
+  },
+  "wilcoxon_self_test_max_abs_p_diff": 0.011005281768204145,
+  "verdict_rule": "better: CI > 0 and diff >= 2.0; worse: CI < 0 and diff <= -2.0; else tie (team reward per episode)",
+  "pareto_3d": [
+    "energy_saving",
+    "data_lost",
+    "sinr_mean"
+  ],
+  "score_measures": [
+    "energy_saving",
+    "ee",
+    "data_lost",
+    "sinr_mean",
+    "sinr_p5",
+    "jain",
+    "switches"
+  ],
+  "frontier_3d": [
+    "Always Active",
+    "Threshold rule (tuned)",
+    "Double DQN SW+LB (coordinated)",
+    "PPO SW+LB (coordinated)",
+    "PPO SW+LB (acting alone (shared))",
+    "Double DQN SW only (coordinated)",
+    "PPO SW only (coordinated)"
+  ],
+  "by_normalised_score": [
+    [
+      "Double DQN SW+LB (coordinated)",
+      0.792
+    ],
+    [
+      "PPO SW only (coordinated)",
+      0.762
+    ],
+    [
+      "Double DQN SW only (coordinated)",
+      0.721
+    ],
+    [
+      "PPO SW+LB (coordinated)",
+      0.708
+    ],
+    [
+      "Threshold rule (tuned)",
+      0.659
+    ],
+    [
+      "PPO SW+LB (acting alone (shared))",
+      0.594
+    ],
+    [
+      "Double DQN SW+LB (acting alone (shared))",
+      0.593
+    ],
+    [
+      "Tabular Q (T2) SW+LB (acting alone (shared))",
+      0.499
+    ],
+    [
+      "Always Active",
+      0.428
+    ],
+    [
+      "Tabular Q (T2) SW+LB (coordinated)",
+      0.328
+    ],
+    [
+      "Random",
+      0.266
+    ]
+  ],
+  "by_average_rank": [
+    [
+      "Double DQN SW+LB (coordinated)",
+      3.14
+    ],
+    [
+      "PPO SW only (coordinated)",
+      4.43
+    ],
+    [
+      "PPO SW+LB (coordinated)",
+      5.14
+    ],
+    [
+      "Double DQN SW only (coordinated)",
+      5.14
+    ],
+    [
+      "Threshold rule (tuned)",
+      5.71
+    ],
+    [
+      "Always Active",
+      6.14
+    ],
+    [
+      "PPO SW+LB (acting alone (shared))",
+      6.29
+    ],
+    [
+      "Double DQN SW+LB (acting alone (shared))",
+      6.86
+    ],
+    [
+      "Tabular Q (T2) SW+LB (acting alone (shared))",
+      7.0
+    ],
+    [
+      "Tabular Q (T2) SW+LB (coordinated)",
+      7.14
+    ],
+    [
+      "Random",
+      9.0
+    ]
+  ]
+}

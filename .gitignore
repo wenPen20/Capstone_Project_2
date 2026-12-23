@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# ns-3 build output (the simulator is built by ns-3 into its own build/ folder)
+build/
+cmake-cache/
+# temporary outputs
+demo_output/
+results/smoke/
+results/**/checkpoints/
+results/**/validation/
+results/**/steps.csv
+results/**/logs/
+*.log

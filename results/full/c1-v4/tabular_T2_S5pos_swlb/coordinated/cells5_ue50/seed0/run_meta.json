@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "algo": "tabular (one shared model for all cells)",
+  "variant": "T2_S5pos",
+  "run_type": "full",
+  "env_version": "c1-v4",
+  "n_cells": 5,
+  "n_ue": 50,
+  "version": "coordinated",
+  "obs_dim": 14,
+  "reward_weights": {
+    "wD": 1.0,
+    "wS": 1.0,
+    "wLb": 1.0,
+    "sinrThresholdDb": 0.0,
+    "nominalEff": 4.005,
+    "wP": 1.0,
+    "mlb": 1,
+    "mlbMargin": 0.5,
+    "mlbDwell": 3,
+    "mlbFreeFloor": 0.05,
+    "hotspotsMax": 2,
+    "hotFactor": 1.5,
+    "jainOn": "util",
+    "action": "swlb",
+    "offsetDb": 6.0,
+    "assocSinrDb": -6.0
+  },
+  "reward_transform": {
+    "mult": 2.0,
+    "offset": 1.2,
+    "form": "r+ = mult x (offset + r) for the cell, area, shared and team rewards (Python side)"
+  },
+  "power_table": "Active 0.6 + 0.4 x min(1, arrivals); SM1 0.5; SM2 0.15; SM3 0.01",
+  "episode_steps": 200,
+  "episode_sim_seed_formula": "seed x 10000 + episode (episode = 1, 2, ...)",
+  "seed": 0,
+  "episodes": 1000,
+  "hyperparameters": {
+    "alpha": 0.05,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.01,
+    "epsilon_decay_episodes": 600,
+    "q_init": 151.4,
+    "state_bins": "bins-v3-small"
+  },
+  "eps_decay_fraction": 0.6,
+  "torch_threads": {
+    "intra_op": 2,
+    "inter_op": 1
+  },
+  "checkpoint_every": 100,
+  "python_numpy_torch_seed": 0,
+  "validation": {
+    "seeds": [
+      200,
+      201,
+      202
+    ],
+    "episodes_per_seed": 10,
+    "score": "mean team reward per episode over all validation episodes"
+  },
+  "test": {
+    "seeds": [
+      100,
+      101,
+      102
+    ],
+    "episodes_per_seed": 50
+  },
+  "start_time": "2026-11-12 13:00:50",
+  "end_time": "2026-11-12 13:12:07",
+  "wall_clock_seconds": 677.5,
+  "training_seconds": 474.1,
+  "seconds_per_training_episode": 0.474,
+  "episode_sim_seed_first": 1,
+  "episode_sim_seed_last": 1000,
+  "all_episodes_complete": true,
+  "plateau_window_episodes": 50,
+  "plateau_mean_team_reward": -54.79862360000002,
+  "plateau_std_team_reward": 107.20219925016931,
+  "plateau_mean_own_reward": -18.099790216000017,
+  "plateau_std_own_reward": 117.68014968830899,
+  "selected_checkpoint": "episode_600",
+  "epsilon_decay_episodes": 600,
+  "tabular_bins": "bins-v3-small",
+  "tabular_state": "bins-v3-small: load: 5 bins of [0, 1]; buffer: 5 bins; tier: 4; area SINR: 2 (< 8 dB | >= 8 dB); coordinated only: neighbours' mean area load 2, neighbours awake 2 (no served-UEs or hotspot bins): 200 / 800 states",
+  "tabular_states": 2400,
+  "visited_states_at_end": 2400
+}

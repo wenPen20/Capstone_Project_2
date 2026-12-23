@@ -1,0 +1,95 @@
+{
+  "label": "TEST (held-out seeds 100-102; statistics only)",
+  "env": "c1-v4",
+  "cells": 5,
+  "ues": 50,
+  "set": "S5pos_sw",
+  "baselines": "baselines_S5pos",
+  "policies": [
+    "always_active",
+    "threshold_rule",
+    "random",
+    "double_dqn_S5pos/coordinated",
+    "ppo_std_S5pos/coordinated",
+    "tabular_T2_S5pos/coordinated"
+  ],
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261018
+  },
+  "wilcoxon_self_test_max_abs_p_diff": 0.011005281768204145,
+  "verdict_rule": "better: CI > 0 and diff >= 2.0; worse: CI < 0 and diff <= -2.0; else tie (team reward per episode)",
+  "pareto_3d": [
+    "energy_saving",
+    "data_lost",
+    "sinr_mean"
+  ],
+  "score_measures": [
+    "energy_saving",
+    "ee",
+    "data_lost",
+    "sinr_mean",
+    "sinr_p5",
+    "jain",
+    "switches"
+  ],
+  "frontier_3d": [
+    "Always Active",
+    "Threshold rule (tuned)",
+    "Double DQN SW only (coordinated)",
+    "PPO SW only (coordinated)",
+    "Tabular Q (T2) SW only (coordinated)"
+  ],
+  "by_normalised_score": [
+    [
+      "PPO SW only (coordinated)",
+      0.823
+    ],
+    [
+      "Double DQN SW only (coordinated)",
+      0.788
+    ],
+    [
+      "Threshold rule (tuned)",
+      0.703
+    ],
+    [
+      "Tabular Q (T2) SW only (coordinated)",
+      0.531
+    ],
+    [
+      "Always Active",
+      0.445
+    ],
+    [
+      "Random",
+      0.286
+    ]
+  ],
+  "by_average_rank": [
+    [
+      "PPO SW only (coordinated)",
+      2.43
+    ],
+    [
+      "Double DQN SW only (coordinated)",
+      2.71
+    ],
+    [
+      "Tabular Q (T2) SW only (coordinated)",
+      3.29
+    ],
+    [
+      "Threshold rule (tuned)",
+      3.57
+    ],
+    [
+      "Always Active",
+      3.86
+    ],
+    [
+      "Random",
+      5.14
+    ]
+  ]
+}

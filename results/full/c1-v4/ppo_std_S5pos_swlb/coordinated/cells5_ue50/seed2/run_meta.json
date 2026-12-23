@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "algo": "ppo_std (one shared model for all cells)",
+  "variant": "S5pos",
+  "run_type": "full",
+  "env_version": "c1-v4",
+  "n_cells": 5,
+  "n_ue": 50,
+  "version": "coordinated",
+  "obs_dim": 14,
+  "reward_weights": {
+    "wD": 1.0,
+    "wS": 1.0,
+    "wLb": 1.0,
+    "sinrThresholdDb": 0.0,
+    "nominalEff": 4.005,
+    "wP": 1.0,
+    "mlb": 1,
+    "mlbMargin": 0.5,
+    "mlbDwell": 3,
+    "mlbFreeFloor": 0.05,
+    "hotspotsMax": 2,
+    "hotFactor": 1.5,
+    "jainOn": "util",
+    "action": "swlb",
+    "offsetDb": 6.0,
+    "assocSinrDb": -6.0
+  },
+  "reward_transform": {
+    "mult": 2.0,
+    "offset": 1.2,
+    "form": "r+ = mult x (offset + r) for the cell, area, shared and team rewards (Python side)"
+  },
+  "power_table": "Active 0.6 + 0.4 x min(1, arrivals); SM1 0.5; SM2 0.15; SM3 0.01",
+  "episode_steps": 200,
+  "episode_sim_seed_formula": "seed x 10000 + episode (episode = 1, 2, ...)",
+  "seed": 2,
+  "episodes": 1000,
+  "hyperparameters": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "value_loss_coef": 0.5,
+    "entropy_coef": 0.0,
+    "max_grad_norm": 0.5,
+    "rollout_steps": 2000,
+    "minibatch_size": 64,
+    "epochs": 10,
+    "hidden_layers": [
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "ortho_init": true,
+    "advantage_norm": "per minibatch",
+    "separate_actor_critic": true
+  },
+  "eps_decay_fraction": 0.6,
+  "torch_threads": {
+    "intra_op": 2,
+    "inter_op": 1
+  },
+  "checkpoint_every": 100,
+  "python_numpy_torch_seed": 2,
+  "validation": {
+    "seeds": [
+      200,
+      201,
+      202
+    ],
+    "episodes_per_seed": 10,
+    "score": "mean team reward per episode over all validation episodes"
+  },
+  "test": {
+    "seeds": [
+      100,
+      101,
+      102
+    ],
+    "episodes_per_seed": 50
+  },
+  "start_time": "2026-11-12 10:37:19",
+  "end_time": "2026-11-12 11:09:18",
+  "wall_clock_seconds": 1918.7,
+  "training_seconds": 1698.7,
+  "seconds_per_training_episode": 1.699,
+  "episode_sim_seed_first": 20001,
+  "episode_sim_seed_last": 21000,
+  "all_episodes_complete": true,
+  "plateau_window_episodes": 50,
+  "plateau_mean_team_reward": 253.21579835999998,
+  "plateau_std_team_reward": 50.635777787903905,
+  "plateau_mean_own_reward": 267.7745434415999,
+  "plateau_std_own_reward": 52.66259102132513,
+  "selected_checkpoint": "episode_1000",
+  "rollout": "2 episodes x 5 cells x 200 steps = 2000 agent transitions per update (standard setting rollout_steps = 2000)",
+  "episodes_per_update": 2,
+  "updates": 500
+}

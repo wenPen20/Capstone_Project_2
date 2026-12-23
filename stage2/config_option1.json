@@ -1,0 +1,22 @@
+{
+  "env_version": "c1-v4",
+  "wP": 1.0,
+  "wD": 1.0,
+  "wS": 1.0,
+  "wLb": 1.0,
+  "sinrThresholdDb": 0.0,
+  "assocSinrDb": -6.0,
+  "nominalEff": 4.005,
+  "nominalEff_by_size": {
+    "cells5_ue50": 4.005
+  },
+  "mlb": 1,
+  "mlbMargin": 0.5,
+  "mlbDwell": 3,
+  "mlbFreeFloor": 0.05,
+  "hotspotsMax": 2,
+  "hotFactor": 1.5,
+  "jainOn": "util",
+  "action": "sw",
+  "offsetDb": 6.0
+}
